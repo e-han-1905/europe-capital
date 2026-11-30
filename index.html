@@ -339,12 +339,12 @@ addEventListener("hashchange",route);
 const f=document.getElementById("f"),mg=document.getElementById("mg");
 f.addEventListener("submit",async ev=>{ev.preventDefault();mg.className="msg";
  const ok=["fn","ln","ph","em","ms"].every(i=>document.getElementById(i).value.trim())&&document.getElementById("em").checkValidity()&&document.getElementById("pv").checked;
- if(!ok){mg.className="msg er";mg.textContent=T[L].req;return}
+ if(!ok){mg.className="msg er";mg.textContent=T[L].req;mg.scrollIntoView({block:"center",behavior:"smooth"});return}
  const sb=document.getElementById("sb");sb.disabled=true;
  try{const r=await fetch("https://formsubmit.co/ajax/info@europe-capitalgroup.com",{method:"POST",headers:{"Accept":"application/json"},body:new FormData(f)});
   const j=await r.json();if(!r.ok||j.success==="false")throw 0;
-  mg.className="msg ok";mg.textContent=T[L].ok;f.reset()}
- catch(e){mg.className="msg er";mg.textContent=T[L].er}
+  mg.className="msg ok";mg.textContent=T[L].ok;f.reset();mg.scrollIntoView({block:"center",behavior:"smooth"})}
+ catch(e){mg.className="msg er";mg.textContent=T[L].er;mg.scrollIntoView({block:"center",behavior:"smooth"})}
  sb.disabled=false});
 setL(L);route();
 </script>
